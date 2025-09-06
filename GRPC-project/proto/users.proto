@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package user;
+
+service UserService {
+  rpc GetFilteredUsers (FilterRequest) returns (FilterResponse);
+}
+
+message FilterRequest {
+  int32 min_age = 1;
+}
+
+message FilterResponse {
+  repeated User users = 1;
+}
+
+message User {
+  int32 id = 1;
+  string name = 2;
+  int32 age = 3;
+} 
